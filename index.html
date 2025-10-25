@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Soundtrack of Leadership & Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .spotify-embed {
+            margin: 2rem auto;
+            max-width: 700px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .soundtrack-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .track:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .track-image {
+            width: 200px;
+            height: 200px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .track-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: none;
+        }
+        
+        .track:hover .track-image img {
+            transform: scale(1.1);
+        }
+        
+        .track-number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+        
+        .track-content {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .track-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .track-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .track-info .artist {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .concept-tag {
+            background: var(--accent);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .track-blurb {
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+        
+        .blurb-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .blurb-edit {
+            display: none;
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            padding: 0.75rem;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+        }
+        
+        .blurb-edit:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .track-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: #138496;
+        }
+        
+        .save-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .save-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .drop-area {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        .drop-area:hover {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .drop-area i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+        
+        .drop-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .image-input {
+            display: none;
+        }
+        
+        .image-url-input {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .image-url-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .image-options {
+            display: none;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+        
+        .uploaded-image {
+            display: none;
+        }
+        
+        .image-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .track {
+                flex-direction: column;
+            }
+            
+            .track-image {
+                width: 100%;
+                height: 200px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            body {
+                padding: 1rem;
+            }
+            
+            .track-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 The Soundtrack of Leadership & Management</h1>
+            <p class="subtitle">Explore leadership and management concepts through this creative playlist-inspired artifact</p>
+            
+            <div class="spotify-embed">
+                <iframe style="border-radius:12px" 
+                    src="https://open.spotify.com/embed/playlist/1reHofz95NyGs4BjkdDGn3?utm_source=generator&theme=0"
+                    width="100%" 
+                    height="152" 
+                    frameBorder="0" 
+                    allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </header>
+        
+        <div class="soundtrack-container" id="soundtrackContainer">
+            <!-- Tracks will be dynamically inserted here -->
+        </div>
+    </div>
+    
+    <div class="save-notification" id="saveNotification">
+        <span>✅</span>
+        <span>Changes saved successfully!</span>
+    </div>
+
+    <script>
+        // Track data with enhanced descriptions - NO DEFAULT IMAGES
+        const tracks = [
+            {
+                number: 1,
+                song: "Roar",
+                artist: "Katy Perry",
+                concept: "Authentic Leadership",
+                blurb: "Emphasizes self-confidence, courage, and authenticity in leadership. Authentic leaders are genuine, self-aware, and transparent, building trust through consistency between their words and actions."
+            },
+            {
+                number: 2,
+                song: "Changes",
+                artist: "David Bowie",
+                concept: "Adaptive Leadership",
+                blurb: "Highlights adaptability, reflection, and embracing transformation. Adaptive leadership focuses on helping organizations navigate complex challenges and thrive in changing environments."
+            },
+            {
+                number: 3,
+                song: "We Will Rock You",
+                artist: "Queen",
+                concept: "Transformational Leadership",
+                blurb: "Captures the spirit of motivation and uniting people for collective action. Transformational leaders inspire and motivate followers to achieve extraordinary outcomes through vision and enthusiasm."
+            },
+            {
+                number: 4,
+                song: "We Are the Champions",
+                artist: "Queen",
+                concept: "Distributed/Shared Leadership",
+                blurb: "Celebrates teamwork and shared success across the group. Distributed leadership emphasizes that leadership is not confined to one person but is shared among team members based on expertise and context."
+            },
+            {
+                number: 5,
+                song: "No Woman, No Cry",
+                artist: "Bob Marley",
+                concept: "Servant Leadership",
+                blurb: "Emphasizes empathy, support, and leading with compassion. Servant leaders prioritize the needs of their team members and help them develop and perform to their highest potential."
+            },
+            {
+                number: 6,
+                song: "Alone",
+                artist: "Alan Walker",
+                concept: "Leadership Characteristics (Resilience & Self-Reliance)",
+                blurb: "Shows perseverance, inner strength, and unity through isolation. Effective leaders demonstrate resilience in facing challenges and self-reliance in decision-making while maintaining connection with their teams."
+            },
+            {
+                number: 7,
+                song: "Eye of the Tiger",
+                artist: "Survivor",
+                concept: "Motivation and Purpose",
+                blurb: "Represents focus, drive, and determination to achieve goals. Understanding what motivates people and connecting work to a meaningful purpose are essential leadership skills for driving performance."
+            },
+            {
+                number: 8,
+                song: "Under Pressure",
+                artist: "Queen & David Bowie",
+                concept: "Management Skills & Functions",
+                blurb: "Captures decision-making and balance under stress in management. Effective managers must master core functions like planning, organizing, leading, and controlling while maintaining composure under pressure."
+            },
+            {
+                number: 9,
+                song: "Different Colours/One People",
+                artist: "Lucky Dube",
+                concept: "Global Management Challenges",
+                blurb: "Represents inclusion and unity — diversity in global teams. Managing across cultures requires understanding different perspectives, communication styles, and values to build cohesive international teams."
+            },
+            {
+                number: 10,
+                song: "Man in the Mirror",
+                artist: "Michael Jackson",
+                concept: "Ethics & Responsible Decision-Making",
+                blurb: "Encourages ethical reflection and personal accountability for positive change. Ethical leadership requires self-awareness, integrity, and making decisions that consider the impact on all stakeholders."
+            }
+        ];
+
+        // Load saved data from localStorage
+        const savedBlurbs = JSON.parse(localStorage.getItem("leadershipBlurbs")) || {};
+        const savedImages = JSON.parse(localStorage.getItem("leadershipImages")) || {};
+        
+        // Initialize with saved data or default values
+        tracks.forEach(track => {
+            if (savedBlurbs[track.song]) {
+                track.blurb = savedBlurbs[track.song];
+            }
+            if (savedImages[track.song]) {
+                track.img = savedImages[track.song];
+            }
+        });
+
+        const soundtrackContainer = document.getElementById("soundtrackContainer");
+        const saveNotification = document.getElementById("saveNotification");
+
+        // Create track elements
+        tracks.forEach(track => {
+            const trackElement = document.createElement("div");
+            trackElement.className = "track";
+            
+            trackElement.innerHTML = `
+                <div class="track-image" id="track-image-${track.number}">
+                    <div class="track-number">${track.number}</div>
+                    <img src="${track.img || ''}" alt="${track.concept}" class="image-preview" id="img-${track.number}" ${track.img ? 'style="display:block"' : 'style="display:none"'}>
+                    <div class="drop-area" id="drop-area-${track.number}" ${track.img ? 'style="display:none"' : 'style="display:flex"'}>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div class="drop-text">Drag & drop image or click to upload</div>
+                        <input type="file" class="image-input" id="file-input-${track.number}" accept="image/*" onchange="handleImageUpload(${track.number}, this.files[0])">
+                    </div>
+                    <div class="image-options" id="image-options-${track.number}">
+                        <input type="text" class="image-url-input" id="url-input-${track.number}" placeholder="Or paste image URL here">
+                        <button class="btn btn-info" onclick="updateImageFromURL(${track.number})" style="margin-top: 0.5rem; width: 100%;">
+                            <span>🔗</span> Use URL
+                        </button>
+                        <button class="btn btn-secondary" onclick="removeImage(${track.number})" style="margin-top: 0.5rem; width: 100%;">
+                            <span>🗑️</span> Remove Image
+                        </button>
+                    </div>
+                </div>
+                <div class="track-content">
+                    <div class="track-header">
+                        <div class="track-info">
+                            <h2>${track.song}</h2>
+                            <div class="artist">${track.artist}</div>
+                        </div>
+                        <div class="concept-tag">${track.concept}</div>
+                    </div>
+                    
+                    <div class="track-blurb">
+                        <div class="blurb-text" id="blurb-text-${track.number}">${track.blurb}</div>
+                        <textarea class="blurb-edit" id="blurb-edit-${track.number}" placeholder="Enter your analysis here...">${track.blurb}</textarea>
+                    </div>
+                    
+                    <div class="track-actions">
+                        <button class="btn btn-secondary" onclick="toggleEdit(${track.number})">
+                            <span>✏️</span> Edit Text
+                        </button>
+                        <button class="btn btn-info" onclick="toggleImageOptions(${track.number})">
+                            <span>🖼️</span> ${track.img ? 'Change Image' : 'Add Image'}
+                        </button>
+                        <button class="btn btn-success" onclick="saveBlurb(${track.number})" id="save-btn-${track.number}" style="display: none;">
+                            <span>💾</span> Save Text
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            soundtrackContainer.appendChild(trackElement);
+            
+            // Set up drag and drop for image areas
+            const dropArea = document.getElementById(`drop-area-${track.number}`);
+            const trackImage = document.getElementById(`track-image-${track.number}`);
+            
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+                trackImage.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+                trackImage.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+                trackImage.addEventListener(eventName, unhighlight, false);
+            });
+            
+            dropArea.addEventListener('drop', handleDrop, false);
+            trackImage.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleImageUpload(track.number, files[0]);
+            }
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            const trackNumber = parseInt(e.currentTarget.id.split('-').pop());
+            document.getElementById(`drop-area-${trackNumber}`).style.borderColor = 'var(--accent)';
+            document.getElementById(`drop-area-${trackNumber}`).style.background = 'rgba(255, 255, 255, 0.2)';
+        }
+
+        function unhighlight(e) {
+            const trackNumber = parseInt(e.currentTarget.id.split('-').pop());
+            document.getElementById(`drop-area-${trackNumber}`).style.borderColor = 'rgba(255, 255, 255, 0.5)';
+            document.getElementById(`drop-area-${trackNumber}`).style.background = 'rgba(0, 0, 0, 0.2)';
+        }
+
+        // Function to handle image upload
+        function handleImageUpload(trackNumber, file) {
+            if (!file || !file.type.match('image.*')) {
+                alert('Please upload an image file');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const track = tracks.find(t => t.number === trackNumber);
+                track.img = e.target.result;
+                
+                // Update the image display
+                const imgElement = document.getElementById(`img-${trackNumber}`);
+                imgElement.src = e.target.result;
+                imgElement.style.display = 'block';
+                
+                document.getElementById(`drop-area-${trackNumber}`).style.display = 'none';
+                document.getElementById(`image-options-${trackNumber}`).style.display = 'none';
+                
+                // Update button text
+                document.querySelector(`button[onclick="toggleImageOptions(${trackNumber})"]`).innerHTML = '<span>🖼️</span> Change Image';
+                
+                // Save to localStorage
+                savedImages[track.song] = e.target.result;
+                localStorage.setItem("leadershipImages", JSON.stringify(savedImages));
+                
+                showSaveNotification();
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Function to update image from URL
+        function updateImageFromURL(trackNumber) {
+            const urlInput = document.getElementById(`url-input-${trackNumber}`);
+            const url = urlInput.value.trim();
+            
+            if (!url) {
+                alert('Please enter an image URL');
+                return;
+            }
+            
+            const track = tracks.find(t => t.number === trackNumber);
+            track.img = url;
+            
+            // Update the image display
+            const imgElement = document.getElementById(`img-${trackNumber}`);
+            imgElement.src = url;
+            imgElement.style.display = 'block';
+            
+            document.getElementById(`drop-area-${trackNumber}`).style.display = 'none';
+            document.getElementById(`image-options-${trackNumber}`).style.display = 'none';
+            
+            // Update button text
+            document.querySelector(`button[onclick="toggleImageOptions(${trackNumber})"]`).innerHTML = '<span>🖼️</span> Change Image';
+            
+            // Save to localStorage
+            savedImages[track.song] = url;
+            localStorage.setItem("leadershipImages", JSON.stringify(savedImages));
+            
+            urlInput.value = '';
+            showSaveNotification();
+        }
+
+        // Function to remove image
+        function removeImage(trackNumber) {
+            const track = tracks.find(t => t.number === trackNumber);
+            delete track.img;
+            
+            // Update the display
+            document.getElementById(`img-${trackNumber}`).style.display = 'none';
+            document.getElementById(`drop-area-${trackNumber}`).style.display = 'flex';
+            document.getElementById(`image-options-${trackNumber}`).style.display = 'none';
+            
+            // Update button text
+            document.querySelector(`button[onclick="toggleImageOptions(${trackNumber})"]`).innerHTML = '<span>🖼️</span> Add Image';
+            
+            // Remove from localStorage
+            delete savedImages[track.song];
+            localStorage.setItem("leadershipImages", JSON.stringify(savedImages));
+            
+            showSaveNotification();
+        }
+
+        // Function to toggle image options
+        function toggleImageOptions(trackNumber) {
+            const options = document.getElementById(`image-options-${trackNumber}`);
+            const img = document.getElementById(`img-${trackNumber}`);
+            const dropArea = document.getElementById(`drop-area-${trackNumber}`);
+            
+            if (options.style.display === 'block') {
+                options.style.display = 'none';
+                if (img.style.display === 'block') {
+                    dropArea.style.display = 'none';
+                } else {
+                    dropArea.style.display = 'flex';
+                }
+            } else {
+                options.style.display = 'block';
+                dropArea.style.display = 'none';
+                img.style.display = 'none';
+            }
+        }
+
+        // Function to toggle edit mode for a track
+        function toggleEdit(trackNumber) {
+            const textElement = document.getElementById(`blurb-text-${trackNumber}`);
+            const editElement = document.getElementById(`blurb-edit-${trackNumber}`);
+            const saveButton = document.getElementById(`save-btn-${trackNumber}`);
+            
+            if (textElement.style.display !== "none") {
+                // Switch to edit mode
+                textElement.style.display = "none";
+                editElement.style.display = "block";
+                saveButton.style.display = "flex";
+            } else {
+                // Switch back to view mode
+                textElement.style.display = "block";
+                editElement.style.display = "none";
+                saveButton.style.display = "none";
+            }
+        }
+
+        // Function to save a blurb
+        function saveBlurb(trackNumber) {
+            const track = tracks.find(t => t.number === trackNumber);
+            const editElement = document.getElementById(`blurb-edit-${trackNumber}`);
+            const textElement = document.getElementById(`blurb-text-${trackNumber}`);
+            
+            // Update the track blurb
+            track.blurb = editElement.value;
+            textElement.textContent = editElement.value;
+            
+            // Save to localStorage
+            savedBlurbs[track.song] = track.blurb;
+            localStorage.setItem("leadershipBlurbs", JSON.stringify(savedBlurbs));
+            
+            // Switch back to view mode
+            textElement.style.display = "block";
+            editElement.style.display = "none";
+            document.getElementById(`save-btn-${trackNumber}`).style.display = "none";
+            
+            // Show save notification
+            showSaveNotification();
+        }
+
+        // Function to show save notification
+        function showSaveNotification() {
+            saveNotification.classList.add("show");
+            setTimeout(() => {
+                saveNotification.classList.remove("show");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
